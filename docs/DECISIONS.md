@@ -1,0 +1,33 @@
+# Decisions
+
+- 2026-12-11: Use the supplied GitHub repository as the project root because it contains only an initial README.
+- 2026-12-11: Treat the attached PDF as a visual reference. Its example names and alerts are placeholders, so the app starts with no people or incidents.
+- 2026-12-11: Use a local browser store before cloud credentials exist; show an explicit local-only badge.
+- 2026-12-11: Use client-side random demo OTPs and synthetic Supabase accounts for demo sessions; document that this authentication is insecure.
+- 2026-12-11: Keep safety actions explicit: two taps for SOS, a location consent control, and a `tel:112` link.
+- 2026-12-11: Deploy with GitHub Pages and HashRouter so client routes work without server rewrites.
+- 2026-12-11: Leave untested or unimplemented capabilities marked in STATUS instead of claiming they work.
+- 2026-12-11: Include gathered ICE candidates in call offers and answers so fast candidates are not lost before the other screen opens.
+- 2026-12-15: Verify the deployed PWA directly and preserve explicit incomplete statuses for missing screens and unconfigured cloud behavior.
+- 2026-12-15: Extend browser coverage for first-member admin access, returning-number login, and the help-request lifecycle.
+- 2026-12-17: Replace utility placeholders with real local/cloud data operations and maintain explicit cloud verification gates in STATUS.md.
+- 2026-12-17: Restrict official water schedules to admins and camera-request decisions to camera owners; audit community changes.
+- 2026-12-17: Re-encode and resize uploaded photos before storing them; use private Supabase buckets with participant read policies.
+- 2026-12-17: Keep cloud deployment blocked on account access rather than fabricate credentials or claim cross-device behavior from local-tab tests.
+- 2026-12-18: Use four always-labeled navigation tabs and a grouped More page to make common routes easier to find on narrow phones.
+- 2026-12-19: Cloud email sign-in and Google OAuth were retired in favor of the demo OTP and phone-recovery flow. Replace demo authentication with a real SMS provider before production use.
+- 2026-12-19: Keep the public deployment in local mode while the Supabase project lacks tables. Applying the schema or adding GitHub build variables before hosted verification would break resident flows.
+- 2026-12-19: Use private call-signalling records, restricted child reports and time-limited Storage policies. Test access with actual PostgreSQL policy evaluation using PGlite fixtures.
+- 2026-12-19: Queue a cloud SOS for at most two minutes with a stable request ID and explicit unconfirmed state; never silently retry a stale emergency.
+- 2026-12-20: Collect phone numbers into owner-only private contacts; keep profile registration behind existing RLS and server RPC checks.
+- 2026-12-20: Other registrations receive access immediately without admin review. Keep reset operations server-side and community-admin-only.
+- 2026-12-20: Never embed TURN provider credentials in the public Pages bundle. Issue short-lived HMAC TURN credentials from an authenticated Supabase Edge Function; mark cross-network calls unverified until the provider and separate-network tests pass.
+- 2026-12-20: Keep the `?demo=1` path browser-local and state that clearly.
+- 2026-12-23: Replace the mobile More tab with six direct routes and make Home match the reference hierarchy while keeping secondary tools reachable from Home and Settings.
+- 2026-12-23: Keep alert search collapsed behind its icon and move SOS escalation guidance to Safety so the emergency action screen matches the reference.
+- 2026-12-23: Preserve only the eight before/after reference screens in `docs/screenshots/` as the visual review record.
+- 2026-12-23: Use a replaceable demo AuthProvider with random, one-use six-digit OTPs, a 30-second resend delay and optional delayed auto-fill; phone-derived Supabase credentials are explicitly documented as demo-only.
+- 2026-12-23: Link legacy anonymous accounts in place when their signed-in browser can read their own private phone contact; use synthetic phone accounts for new and returning logins.
+- 2026-12-23: Remove the first-admin setup-code flow; serialize registration and assign community admin to the first profile without an existing community admin.
+- 2026-12-23: Add a pre-demo page that probes actual permissions, service/Realtime/TURN reachability, PWA display mode, language switching, and a temporary self-message; only prompt for device permissions after a user tap.
+- 2026-12-23: Keep the three-presenter demo sequence aligned to organizer, emergency volunteer, and resident registration; show the live directory entry before the resident's SOS.
