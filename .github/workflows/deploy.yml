@@ -35,6 +35,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_ENABLE_VOICE_CALLING: "false"
       - run: |
           npm run preview -- --host 127.0.0.1 > /tmp/safety-preview.log 2>&1 &
           sleep 5
