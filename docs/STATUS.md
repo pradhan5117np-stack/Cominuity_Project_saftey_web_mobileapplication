@@ -35,3 +35,13 @@ The local `?demo=1` mode stores shared demo data in browser local storage. The s
 ## Live service checks
 
 Supabase Realtime, uploads, and calls require separate-device acceptance against the configured hosted project. Audio across networks requires configured TURN. Location requires HTTPS and user permission. The `112` action opens the dialer and does not contact emergency services. Supabase free projects may pause when unused.
+
+
+## Phase 6: three-phone readiness and optional calling
+
+- **Implemented in branch `feat/three-phone-demo-voice-calling-optional`:** voice calling is opt-in via `VITE_ENABLE_VOICE_CALLING=true`; it is off when the variable is unset or false. Chat call controls, call-history navigation, incoming-call signalling subscriptions and call routes are gated. SOS and private messaging remain available.
+- **Documented:** `docs/THREE_PHONE_DEMO.md` describes the shared Supabase setup, the existing role/street-based SOS visibility, the in-app Realtime requirements, and a three-phone test script.
+- **Existing implementation:** Supabase-backed SOS, location, responses, messages and notifications are already implemented. Realtime subscription listens to public-table changes and the RLS policies determine which rows each signed-in member can read.
+- **Hosted registration still requires action:** apply `supabase/migrations/20261223090000_phone_auth_first_admin.sql` to the configured Supabase project if it is not already applied. The previous hosted test was blocked by the missing `register_member` RPC.
+- **Not verified in this environment:** this repository branch has not been run through its CI workflow or tested against the hosted Supabase project with three physical phones. Do not claim hosted multi-device acceptance until that test passes.
+- **Known limits:** the OTP is a demo code displayed in the app, not a real SMS. In-app Realtime alerts require the app to be open; background push notifications are not implemented. SOS visibility is based on same-street/volunteer/admin rules, not a separate family-circle connection system.

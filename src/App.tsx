@@ -76,6 +76,8 @@ import {
   ReportAction,
 } from "./SafetyTools";
 
+const voiceCallingEnabled = import.meta.env.VITE_ENABLE_VOICE_CALLING === "true";
+
 const empty: Snapshot = {
   escalationSeconds: 60,
   blocks: [],
@@ -1376,14 +1378,16 @@ function ChatPage({ me, data, reload }: PageProps) {
             {other.street} {tr("· House")} {other.house}
           </small>
         </div>
-        <button
-          className="round white"
-          aria-label={tr("Call")}
-          disabled={blocked}
-          onClick={() => navigate(`/call/${other.id}`)}
-        >
-          <Phone size={21} />
-        </button>
+        {voiceCallingEnabled && (
+          <button
+            className="round white"
+            aria-label={tr("Call")}
+            disabled={blocked}
+            onClick={() => navigate(`/call/${other.id}`)}
+          >
+            <Phone size={21} />
+          </button>
+        )}
       </header>
       <main className="message-scroll">
         <ConversationControls
@@ -2030,11 +2034,13 @@ function CommunityPage() {
         {tr("Private chats")}
         <ChevronRight />
       </Link>
-      <Link className="feature-link" to="/call-history">
-        <Phone />
-        {tr("Call history")}
-        <ChevronRight />
-      </Link>
+      {voiceCallingEnabled && (
+        <Link className="feature-link" to="/call-history">
+          <Phone />
+          {tr("Call history")}
+          <ChevronRight />
+        </Link>
+      )}
       <Link className="feature-link" to="/directory">
         <Users />
         {tr("Member directory")}
@@ -2525,11 +2531,11 @@ export default function App() {
     localStorage.setItem("safety-watch-size", textSize);
   }, [theme, textSize]);
   useEffect(() => {
-    if (!id) return;
+    if (!id || !voiceCallingEnabled) return;
     return signaler.connect(id);
   }, [id]);
   useEffect(() => {
-    if (!id) return;
+    if (!id || !voiceCallingEnabled) return;
     const unsubscribe = signaler.subscribe((signal) => {
       if (signal.to === id && signal.type === "offer") {
         if (
@@ -2756,7 +2762,16 @@ export default function App() {
                 />
                 <Route
                   path="/call/:id"
-                  element={<CallPage {...pageProps!} />}
+                  element={
+                    voiceCallingEnabled ? (
+                      <CallPage {...pageProps!} />
+                    ) : (
+                      <div className="page">
+                        <Back />
+                        <Empty title="Voice calling is disabled" detail="Messaging and SOS remain available. Voice calling can be enabled later with VITE_ENABLE_VOICE_CALLING=true." />
+                      </div>
+                    )
+                  }
                 />
                 <Route
                   path="/directory"
@@ -2774,7 +2789,16 @@ export default function App() {
                 <Route path="/community" element={<CommunityPage />} />
                 <Route
                   path="/call-history"
-                  element={<CallHistory {...pageProps!} />}
+                  element={
+                    voiceCallingEnabled ? (
+                      <CallHistory {...pageProps!} />
+                    ) : (
+                      <div className="page">
+                        <Back />
+                        <Empty title="Voice calling is disabled" detail="Call history is unavailable while voice calling is turned off." />
+                      </div>
+                    )
+                  }
                 />
                 <Route path="/escort" element={<CarePage {...pageProps!} />} />
                 <Route
