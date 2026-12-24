@@ -25,7 +25,11 @@ For a migration-based deployment, apply the new file in `supabase/migrations` af
 
 The repository Actions variables should contain `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Push to `main`, then open GitHub **Actions → Deploy to GitHub Pages** and confirm the newest run is green. Use the live link above without `?demo=1` for shared data. `?demo=1` is browser-local only.
 
-## 4. Set up calls across networks
+## 4. Voice calling is optional
+
+Voice calling is disabled by default. The frontend build flag is `VITE_ENABLE_VOICE_CALLING=false` (or leave it unset). No TURN credentials are required for SOS, live location sharing, or private text messaging. Only set `VITE_ENABLE_VOICE_CALLING=true` if you deliberately want to enable audio calls and have configured and tested the TURN Edge Function described below.
+
+## 5. Set up calls across networks
 
 The app asks a private Supabase Edge Function for one-hour TURN credentials. No TURN password is built into the public site. Obtain URLs and a shared authentication secret from a provider that supports time-limited HMAC credentials.
 
@@ -36,7 +40,7 @@ The app asks a private Supabase Edge Function for one-hour TURN credentials. No 
 5. Run `npx supabase functions deploy turn-credentials`. The function requires a signed-in user and approved membership. Without configured TURN, calls may fail across different networks.
 6. Test calls between a phone on mobile data and a device on another network before claiming cross-network audio works.
 
-## 5. Presentation and reset
+## 6. Presentation and reset
 
 Open the `/#/check` page on every device before presenting. Follow the [demo script](DEMO.md) and [phone install guide](INSTALL.md). Admin can clear presentation activity from Settings; this preserves member accounts and settings.
 
